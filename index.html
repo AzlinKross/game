@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who's Who — dotwork Icebreaker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f0f5;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: #e2e2ea;
+  --text: #1a1a2e;
+  --muted: #8888a0;
+  --grad-start: #f4845f;
+  --grad-mid: #e8608a;
+  --grad-end: #9b6fd4;
+  --green: #2da870;
+  --red: #e04060;
+  --shadow: 0 2px 12px rgba(26,26,46,0.08);
+  --shadow-lg: 0 8px 40px rgba(26,26,46,0.13);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh; }
+
+/* ── GRADIENT UTILITY ── */
+.grad-text {
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-mid), var(--grad-end));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.grad-bar {
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-mid), var(--grad-end));
+}
+
+/* ── SPLASH ── */
+#splash {
+  position: fixed; inset: 0; z-index: 500;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 20px; text-align: center; padding: 40px;
+}
+.splash-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.splash-logo-text { font-size: 1.6rem; font-weight: 800; color: var(--text); letter-spacing: -0.03em; }
+.splash-logo-dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+  flex-shrink: 0; margin-left: -4px;
+}
+.splash-title {
+  font-size: clamp(3rem, 10vw, 6rem); font-weight: 900;
+  color: var(--text); letter-spacing: -0.04em; line-height: 0.95;
+}
+.splash-title .accent { display: block; }
+.splash-divider {
+  width: 56px; height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-end));
+}
+.splash-sub { color: var(--muted); max-width: 420px; line-height: 1.8; font-size: 1rem; }
+.splash-sub strong { color: var(--text); }
+.btn-start {
+  margin-top: 8px;
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-mid), var(--grad-end));
+  color: #fff; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1rem;
+  letter-spacing: 0.01em; padding: 16px 56px; border: none; border-radius: 100px;
+  cursor: pointer; transition: transform 0.18s, box-shadow 0.18s;
+  box-shadow: 0 4px 24px rgba(232,96,138,0.35);
+}
+.btn-start:hover { transform: scale(1.04); box-shadow: 0 8px 36px rgba(232,96,138,0.45); }
+
+/* ── GAME SCREEN ── */
+#gameScreen { display: none; flex-direction: column; min-height: 100vh; }
+#gameScreen.show { display: flex; }
+
+/* ── HEADER ── */
+header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 14px 36px; display: flex; align-items: center; gap: 20px;
+  position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow);
+}
+.hdr-logo { display: flex; align-items: center; gap: 6px; text-decoration: none; }
+.hdr-logo-text { font-size: 1.1rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+.hdr-logo-dot {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+  margin-left: -2px; flex-shrink: 0;
+}
+.hdr-divider { width: 1px; height: 24px; background: var(--border); }
+.hdr-title { font-size: 1rem; font-weight: 600; color: var(--text); }
+.hdr-bar-wrap { flex: 1; }
+.hdr-bar { height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.hdr-bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+.hdr-counter { font-size: 0.85rem; color: var(--muted); white-space: nowrap; font-weight: 500; }
+.hdr-counter strong { font-weight: 800; color: var(--text); font-size: 1rem; }
+
+/* ── MAIN ── */
+main { padding: 32px 40px; display: flex; flex-direction: column; gap: 24px; max-width: 1140px; width: 100%; margin: 0 auto; }
+
+/* ── ROUND BANNER ── */
+.round-banner { display: flex; align-items: center; gap: 18px; }
+.round-num-big {
+  font-size: 5.5rem; font-weight: 900; line-height: 1;
+  letter-spacing: -0.05em; user-select: none;
+  background: linear-gradient(135deg, #e8e8f0, #d0d0e0);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.round-meta { display: flex; flex-direction: column; gap: 4px; }
+.round-meta-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.round-meta-sub { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+
+/* ── CLUE GRID ── */
+.clue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.clue-card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 8px;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.35s ease both;
+}
+.clue-card:nth-child(1){animation-delay:.03s} .clue-card:nth-child(2){animation-delay:.07s}
+.clue-card:nth-child(3){animation-delay:.11s} .clue-card:nth-child(4){animation-delay:.15s}
+.clue-card:nth-child(5){animation-delay:.19s} .clue-card:nth-child(6){animation-delay:.23s}
+.clue-card:nth-child(7){animation-delay:.27s}
+@keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+.clue-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+}
+.clue-icon { font-size: 1rem; }
+.clue-value { font-size: 1.05rem; font-weight: 600; line-height: 1.4; color: var(--text); }
+.clue-value.never {
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-end));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  font-style: italic;
+}
+
+/* CAR CARD */
+.clue-card.car-card { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 24px; }
+.car-info { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.car-img-wrap {
+  width: 340px; flex-shrink: 0; height: 190px;
+  border-radius: 12px; overflow: hidden;
+  background: var(--bg); border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+}
+.car-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.car-img-status { font-size: 0.8rem; color: var(--muted); text-align: center; padding: 16px; line-height: 1.8; }
+
+/* ── GUESS STRIP ── */
+.guess-strip {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 18px; padding: 24px 28px;
+  display: flex; flex-direction: column; gap: 16px;
+  box-shadow: var(--shadow);
+}
+.guess-strip-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.guess-names { display: flex; flex-wrap: wrap; gap: 9px; }
+.guess-btn {
+  padding: 9px 18px; border-radius: 100px;
+  border: 1.5px solid var(--border);
+  background: var(--bg); color: var(--text);
+  font-family: 'Inter', sans-serif; font-size: 0.92rem; font-weight: 500;
+  cursor: pointer; transition: all 0.18s;
+}
+.guess-btn:hover { border-color: var(--grad-mid); color: var(--grad-mid); background: #fff0f5; }
+.guess-btn.selected {
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-mid), var(--grad-end));
+  color: #fff; border-color: transparent; font-weight: 700;
+}
+.guess-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.btn {
+  padding: 13px 32px; border-radius: 100px; border: none;
+  font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; transition: all 0.18s; letter-spacing: 0.01em;
+}
+.btn-reveal {
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-mid), var(--grad-end));
+  color: #fff; box-shadow: 0 4px 20px rgba(232,96,138,0.3);
+}
+.btn-reveal:hover { box-shadow: 0 6px 28px rgba(232,96,138,0.45); transform: scale(1.03); }
+.btn-reveal:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; box-shadow: none; transform: none; }
+.btn-ghost { background: transparent; color: var(--muted); border: 1.5px solid var(--border); }
+.btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+.selected-hint { font-size: 0.85rem; color: var(--muted); align-self: center; font-weight: 500; }
+
+/* ── ANSWER OVERLAY ── */
+#answerOverlay {
+  display: none; position: fixed; inset: 0; z-index: 300;
+  background: rgba(240,240,245,0.75); backdrop-filter: blur(10px);
+  align-items: center; justify-content: center;
+}
+#answerOverlay.show { display: flex; }
+.answer-card {
+  background: var(--surface); border: 2px solid var(--border);
+  border-radius: 28px; padding: 56px 72px; text-align: center;
+  max-width: 500px; width: 92%;
+  box-shadow: var(--shadow-lg);
+  animation: popIn 0.38s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popIn { from{transform:scale(0.88) translateY(20px);opacity:0} to{transform:scale(1) translateY(0);opacity:1} }
+.answer-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.answer-name {
+  font-size: clamp(3rem, 8vw, 4.5rem); font-weight: 900;
+  letter-spacing: -0.04em; line-height: 1; margin-bottom: 12px;
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-mid), var(--grad-end));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.answer-result { font-size: 1.1rem; font-weight: 600; margin-bottom: 32px; min-height: 1.5rem; }
+.answer-result.correct { color: var(--green); }
+.answer-result.wrong { color: var(--red); }
+.btn-next {
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-mid), var(--grad-end));
+  color: #fff; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1rem;
+  padding: 15px 44px; border: none; border-radius: 100px; cursor: pointer; transition: transform 0.18s;
+}
+.btn-next:hover { transform: scale(1.04); }
+
+/* ── REVIEW ── */
+#reviewScreen { display: none; min-height: 100vh; flex-direction: column; }
+#reviewScreen.show { display: flex; }
+.review-header {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 16px 36px; display: flex; align-items: center; gap: 16px;
+  position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow);
+}
+.review-title { font-size: 1.1rem; font-weight: 800; color: var(--text); }
+.review-title span { font-weight: 400; }
+.review-nav { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.review-nav-btn {
+  background: var(--bg); border: 1.5px solid var(--border); color: var(--text);
+  padding: 9px 20px; border-radius: 100px; font-family: 'Inter', sans-serif;
+  font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.18s;
+}
+.review-nav-btn:hover { border-color: var(--grad-mid); color: var(--grad-mid); }
+.review-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.review-nav-btn.close-btn { border-color: var(--grad-mid); color: var(--grad-mid); }
+.review-counter { font-size: 0.85rem; color: var(--muted); font-weight: 500; padding: 0 4px; }
+.review-content { padding: 36px 40px; max-width: 1140px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.review-name-banner {
+  font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+  padding-bottom: 20px; border-bottom: 2px solid var(--border);
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-mid), var(--grad-end));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.review-card {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+  padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+}
+.review-card.car-card { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 24px; }
+
+/* ── END ── */
+#endscreen {
+  display: none; position: fixed; inset: 0; z-index: 400; background: var(--bg);
+  align-items: center; justify-content: center; flex-direction: column;
+  gap: 20px; text-align: center; padding: 40px;
+}
+#endscreen.show { display: flex; }
+.end-emoji { font-size: 4rem; animation: wobble 1.2s infinite alternate ease-in-out; }
+@keyframes wobble { from{transform:rotate(-8deg) scale(1)} to{transform:rotate(8deg) scale(1.1)} }
+.end-title { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 900; letter-spacing: -0.04em; }
+.end-sub { color: var(--muted); font-size: 1rem; max-width: 360px; line-height: 1.8; }
+.end-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.btn-end {
+  font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1rem;
+  padding: 15px 44px; border-radius: 100px; cursor: pointer; transition: transform 0.18s;
+}
+.btn-end.primary {
+  background: linear-gradient(90deg, var(--grad-start), var(--grad-mid), var(--grad-end));
+  color: #fff; border: none; box-shadow: 0 4px 20px rgba(232,96,138,0.3);
+}
+.btn-end.outline { background: transparent; color: var(--grad-mid); border: 2px solid var(--grad-mid); }
+.btn-end:hover { transform: scale(1.04); }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">
+    <span class="splash-logo-text">Dotw<span class="splash-logo-dot" style="display:inline-block;width:14px;height:14px;vertical-align:middle;margin:0 1px;border-radius:50%;background:linear-gradient(135deg,var(--grad-start),var(--grad-end));"></span>rk</span>
+  </div>
+  <div class="splash-title">
+    Who Are
+    <span class="accent grad-text">You?</span>
+  </div>
+  <div class="splash-divider"></div>
+  <p class="splash-sub">All 7 clues shown at once. <strong>Pick a name</strong> before the reveal. Most correct guesses wins! 🏆</p>
+  <button class="btn-start" onclick="startGame()">Let's Go →</button>
+</div>
+
+<!-- END -->
+<div id="endscreen">
+  <div class="end-emoji">🎉</div>
+  <div class="end-title grad-text">That's Everyone!</div>
+  <p class="end-sub">Hope you learned something weird and wonderful about your teammates.</p>
+  <div class="end-actions">
+    <button class="btn-end outline" onclick="openReview(0)">Review All Answers</button>
+    <button class="btn-end primary" onclick="location.reload()">Play Again</button>
+  </div>
+</div>
+
+<!-- ANSWER OVERLAY -->
+<div id="answerOverlay">
+  <div class="answer-card">
+    <div class="answer-eyebrow">🎯 The answer was...</div>
+    <div class="answer-name" id="answerName">—</div>
+    <div class="answer-result" id="answerResult"></div>
+    <button class="btn-next" onclick="nextPerson()">Next Person →</button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="gameScreen">
+  <header>
+    <div class="hdr-logo">
+      <span class="hdr-logo-text">Dotw<span style="display:inline-block;width:10px;height:10px;vertical-align:middle;margin:0 1px;border-radius:50%;background:linear-gradient(135deg,var(--grad-start),var(--grad-end));"></span>rk</span>
+    </div>
+    <div class="hdr-divider"></div>
+    <div class="hdr-title">Who Are You?</div>
+    <div class="hdr-bar-wrap">
+      <div class="hdr-bar"><div class="hdr-bar-fill grad-bar" id="hdrFill" style="width:0%"></div></div>
+    </div>
+    <div class="hdr-counter">Round <strong id="hdrRound">1</strong> / <span id="hdrTotal">22</span></div>
+  </header>
+  <main>
+    <div class="round-banner">
+      <div class="round-num-big" id="roundBig">01</div>
+      <div class="round-meta">
+        <div class="round-meta-label">Who is this?</div>
+        <div class="round-meta-sub">Make your guess below ↓</div>
+      </div>
+    </div>
+    <div class="clue-grid" id="clueGrid"></div>
+    <div class="guess-strip">
+      <div class="guess-strip-label">👇 Who do you think this is?</div>
+      <div class="guess-names" id="guessNames"></div>
+      <div class="guess-actions">
+        <button class="btn btn-reveal" id="revealBtn" onclick="showAnswer()" disabled>Reveal Answer</button>
+        <button class="btn btn-ghost" onclick="nextPerson()">Skip →</button>
+        <span class="selected-hint" id="selectedHint">Select a name to unlock the reveal</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- REVIEW -->
+<div id="reviewScreen">
+  <div class="review-header">
+    <div class="review-title">Review — <span id="reviewNameHdr" class="grad-text">—</span></div>
+    <div class="review-nav">
+      <button class="review-nav-btn" id="reviewPrev" onclick="reviewNav(-1)">← Prev</button>
+      <span class="review-counter" id="reviewCounter">1 / 22</span>
+      <button class="review-nav-btn" id="reviewNext" onclick="reviewNav(1)">Next →</button>
+      <button class="review-nav-btn close-btn" onclick="closeReview()">✕ Done</button>
+    </div>
+  </div>
+  <div class="review-content">
+    <div class="review-name-banner" id="reviewNameBanner">—</div>
+    <div class="review-grid" id="reviewGrid"></div>
+  </div>
+</div>
+
+<script>
+// ── CAR IMAGES ────────────────────────────────────────────────────────────
+// Hardcoded Wikimedia Commons Special:FilePath URLs — stable permanent links
+// that redirect to the actual file. Works in any browser when downloaded locally.
+const CAR_IMAGES = {
+  "Tom":    null,
+  "Steve":  "https://upload.wikimedia.org/wikipedia/commons/e/e1/Pontiac-Grand-Am-2.jpg",
+  "Kyle":   "https://www.autodetective.com/image/medium/gmc/sonoma/1995/47049.jpg",
+  "Dan":    "https://www.asnstatic.com/registry/pictures/305292/1969_Triumph_Spitfire_MkIII_White_Jac_Charlton_000.jpg",
+  "Turk":   "https://upload.wikimedia.org/wikipedia/commons/4/40/Ford_Escort_1.9_LX_1995_%2811253576126%29.jpg",
+  "Rick":   "https://cdn.dealeraccelerate.com/rkm/1/8120/546371/1920x1440/1970-chevrolet-c10-pickup-truck",
+  "Nathan": "https://mgocni.co.uk/wp-content/uploads/sites/4/2022/07/Heathers-1024x576.jpg",
+  "Kish":   "https://file.kelleybluebookimages.com/kbb/base/house/2000/2000-Honda-Civic-RearSide_HOCIVCPE003_505x375.jpg",
+  "Bill":   "https://bringatrailer.com/wp-content/uploads/2020/06/1971_datsun_510_station_wagon_159260744712d76de3ef250075-_D8O9588.jpg?fit=940%2C627",
+  "Shak":   "https://images.offerup.com/ocmLhBvxm33DSbgnfIlG0bVtfjU=/567x567/aa33/aa33dab89e764b09b2257b97da93379d.jpg",
+  "Will L": "https://automanager.blob.core.windows.net/wmphotos/019736/274a01a81f274ee8bc25f41c4fa5ac29/92ad5faf27_800.jpg",
+  "Mike":   "https://upload.wikimedia.org/wikipedia/commons/3/37/1995_Toyota_Corolla_%28AE101R%29_CSi_sedan_%282015-07-24%29_01.jpg",
+  "Scott":  "https://upload.wikimedia.org/wikipedia/commons/f/f3/Nissan_Sentra_Hatchback.JPG",
+  "Will N": "https://images.classic.com/vehicles/545f266f3ad9bf8978b6a15989c52441bec73bd8.jpeg?ar=16%3A9&fit=crop&h=338&w=600",
+  "Jacob":  "https://carfax-vrs.imgix.net/2000-Acura-RL-EX-16-08.png?auto=format&fit=clip&w=640&q=50&auto=enhance",
+  "Cutler": "https://www.classicdriver.com/sites/default/files/cars_images/vw_golf_gti_16_s_1.jpg",
+  "Cap":    "https://bringatrailer.com/wp-content/uploads/2024/04/1994_acura_integra_02-66178.jpg",
+  "Andrew": "https://dtimages.blob.core.windows.net/imagecache/2875/703ec58f6eedb50ff3f4ad9a6fc8b3b925c3c014.jpg",
+  "AJ":     "https://crdms.images.consumerreports.org/c_lfill,w_563,q_auto,f_auto/prod/cars/chrome-historical/white/CAB60FOS132B0101",
+  "Jeremy": "https://upload.wikimedia.org/wikipedia/commons/8/85/1985_Chevy_Blazer.jpg",
+  "May":    "https://upload.wikimedia.org/wikipedia/commons/4/4d/Ford_Probe_GT_I.JPG",
+};
+
+// ── DATA ──────────────────────────────────────────────────────────────────
+const PEOPLE = [
+  { name:"Tom",    cpu_age:14, cpu:"Windows 98",                           code_age:15,   program:"Flash MX animations uploaded to Newgrounds",                console:"Nintendo 64",                              game:"Super Mario 64",             car:"Never Owned a Car" },
+  { name:"Steve",  cpu_age:7,  cpu:"Texas Instruments TI-99 4A",           code_age:7,    program:"Animation of NASA rocket launch",                           console:"Atari",                                    game:"Berzerk",                    car:"1986 Pontiac Grand Am — Blue" },
+  { name:"Kyle",   cpu_age:5,  cpu:"Power Mac",                            code_age:22,   program:"CSS/SCSS + design component library in Ruby on Rails",       console:"Super Nintendo",                           game:"Super Mario",                car:"1995 GMC Sonoma Truck — Seafoam Green" },
+  { name:"Dan",    cpu_age:14, cpu:"Timex Sinclair 1000 / Sinclair BASIC", code_age:14,   program:"Text adventure game squeezed into 2KB of RAM",              console:"Woodgrain Pong console",                   game:"Ping pong, tennis, handball", car:"1969 Triumph Spitfire — White" },
+  { name:"Turk",   cpu_age:6,  cpu:"IBM / Windows 95",                     code_age:17,   program:"Mandelbrot Fractal (Java)",                                  console:"Game Boy Pocket (Yellow)",                 game:"Pokémon Blue Edition",       car:"1998 Ford Escort" },
+  { name:"Rick",   cpu_age:19, cpu:"Green Screen / IDK",                   code_age:22,   program:"Basic with do-while / if-then counting statements",         console:"Pong",                                     game:"Pong",                       car:"1970 Chevrolet C10 — Lime Green" },
+  { name:"Nathan", cpu_age:8,  cpu:"IBM PCjr / BASIC-DOS",                 code_age:8,    program:"Some game I got out of a magazine",                          console:"Atari",                                    game:"Asteroids",                  car:"1969½ MGB — Orange" },
+  { name:"Kish",   cpu_age:13, cpu:"Lenovo Windows Vista",                 code_age:16,   program:"Visual Basic — think it was a calculator",                   console:"Gameboy Color",                            game:"Pokémon",                    car:"2000 Honda Civic — Black" },
+  { name:"Bill",   cpu_age:10, cpu:"Commodore 64",                         code_age:10,   program:"Basic: filled screen with @ and colors",                     console:"Atari",                                    game:"Asteroids",                  car:"1971 Datsun 510 Wagon" },
+  { name:"Shak",   cpu_age:15, cpu:"Windows 98",                           code_age:18,   program:"Shopping Cart",                                              console:"Gameboy Color",                            game:"Terminator",                 car:"1990 Isuzu Pickup — Yellow" },
+  { name:"Will L", cpu_age:13, cpu:"OS MacBook",                           code_age:null, program:"🍺 Beer Age: 19 (Dos Equis — never coded!)",                 console:"N64",                                      game:"Zelda Ocarina of Time",      car:"2000 Toyota Tundra — White" },
+  { name:"Mike",   cpu_age:13, cpu:"MacOS",                                code_age:12,   program:"Maze game",                                                  console:"NES",                                      game:"Mario / Duckhunt",           car:"1995 Toyota Corolla — Gray" },
+  { name:"Scott",  cpu_age:9,  cpu:"Apple 2e",                             code_age:11,   program:"Lego Christmas Tree",                                        console:"Atari",                                    game:"Space Invaders",             car:"1982 Nissan Sentra — Tan" },
+  { name:"Will N", cpu_age:19, cpu:"286 homemade PC — DOS",                code_age:null, program:"🍺 Beer Age: 10 (Old Milwaukee — never coded!)",              console:"Atari",                                    game:"Pong",                       car:"1985 Ford Ranger — Black" },
+  { name:"Jacob",  cpu_age:15, cpu:"Mac",                                  code_age:16,   program:"Maze Game",                                                  console:"Gamecube",                                 game:"Monkey Ball",                car:"2000 Acura RL" },
+  { name:"Cutler", cpu_age:8,  cpu:"Commodore 64",                         code_age:9,    program:"Making geometric shapes in Logo",                            console:"Commodore 64",                             game:"Kickman",                    car:"1986 VW Golf" },
+  { name:"Cap",    cpu_age:11, cpu:"IBM XT 5160 — MSDOS",                  code_age:12,   program:"Free Fall Game",                                             console:"Game Boy",                                 game:"Bowser in Super Mario",      car:"1994 Acura Integra LS — White" },
+  { name:"Andrew", cpu_age:13, cpu:"Windows XP",                           code_age:21,   program:"Todo list app",                                              console:"Nintendo 64",                              game:"Super Smash Bros",           car:"2008 Honda CRV — Baby Blue" },
+  { name:"AJ",     cpu_age:16, cpu:"Dell — Windows",                       code_age:19,   program:"VB.Net Deal or No Deal in Excel",                            console:"Sega Genesis",                             game:"NHL 95",                     car:"2006 Ford Escape" },
+  { name:"Jeremy", cpu_age:13, cpu:"Windows 3.1",                          code_age:13,   program:"Cannon Game",                                                console:"NES",                                      game:"Duck Hunt / Mario",          car:"1985 Chevy S-10 Blazer — Candy Apple Red" },
+  { name:"May",    cpu_age:15, cpu:"Apple Macintosh",                      code_age:15,   program:"Spreadsheet App: Fantasy Baseball",                          console:"Atari 2600",                               game:"Asteroids",                  car:"1993 Ford Probe" },
+];
+
+const CLUES = [
+  { label:"Age of First Computer", icon:"🖥️",  fmt: p => p.cpu_age ? `Age ${p.cpu_age}` : '—' },
+  { label:"First Computer / OS",   icon:"💾",  fmt: p => p.cpu },
+  { label:"Age When First Coded",  icon:"👨‍💻", fmt: p => p.code_age ? `Age ${p.code_age}` : 'Never', never: p => p.code_age === null },
+  { label:"First Program Built",   icon:"⌨️",  fmt: p => p.program },
+  { label:"First Gaming Console",  icon:"🎮",  fmt: p => p.console },
+  { label:"First Game",            icon:"🕹️",  fmt: p => p.game },
+  { label:"First Car", icon:"🚗", fmt: p => p.car, isCar: true },
+];
+
+// ── STATE ─────────────────────────────────────────────────────
+let order = [], currentSlot = 0, selectedName = null, reviewSlot = 0;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ── START ─────────────────────────────────────────────────────
+function startGame() {
+  document.getElementById('splash').style.display = 'none';
+  order = shuffle(PEOPLE.map((_, i) => i));
+  document.getElementById('hdrTotal').textContent = PEOPLE.length;
+  document.getElementById('gameScreen').classList.add('show');
+  loadRound(0);
+}
+
+// ── LOAD ROUND ────────────────────────────────────────────────
+function loadRound(slot) {
+  currentSlot = slot; selectedName = null;
+  const person = PEOPLE[order[slot]];
+  document.getElementById('hdrRound').textContent = slot + 1;
+  document.getElementById('hdrFill').style.width = `${(slot / PEOPLE.length) * 100}%`;
+  document.getElementById('roundBig').textContent = String(slot + 1).padStart(2, '0');
+  buildClueCards(person, 'clueGrid', 'clue-card');
+  buildGuessButtons();
+  document.getElementById('revealBtn').disabled = true;
+  document.getElementById('selectedHint').textContent = 'Select a name to unlock the reveal';
+}
+
+// ── CLUE CARDS ────────────────────────────────────────────────
+function buildClueCards(person, gridId, cardClass) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = '';
+  CLUES.forEach(def => {
+    const card = document.createElement('div');
+    const isNever = def.never && def.never(person);
+    card.className = cardClass + (def.isCar ? ' car-card' : '');
+    if (def.isCar) {
+      const imgId = `carImg_${gridId}`;
+      const carText = def.fmt(person);
+      const yearMatch = carText.match(/\b(1[89]\d{2}|20\d{2})\b/);
+      const yearTag = yearMatch ? `<div style="font-size:1.8rem;font-weight:900;letter-spacing:-0.02em;background:linear-gradient(90deg,var(--grad-start),var(--grad-mid));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">${yearMatch[0]}</div>` : '';
+      card.innerHTML = `
+        <div class="car-info">
+          <div class="clue-label"><span class="clue-icon">${def.icon}</span>${def.label}</div>
+          ${yearTag}
+          <div class="clue-value">${carText}</div>
+        </div>
+        <div class="car-img-wrap" id="${imgId}">
+          <div class="car-img-status">—</div>
+        </div>`;
+      grid.appendChild(card);
+      showCarImage(person.name, imgId);
+      return;
+    } else {
+      card.innerHTML = `
+        <div class="clue-label"><span class="clue-icon">${def.icon}</span>${def.label}</div>
+        <div class="clue-value${isNever ? ' never' : ''}">${def.fmt(person)}</div>`;
+    }
+    grid.appendChild(card);
+  });
+}
+
+// ── CAR IMAGE — hardcoded Wikimedia Commons links ─────────────
+function showCarImage(personName, wrapId) {
+  const wrap = document.getElementById(wrapId);
+  if (!wrap) return;
+
+  const url = CAR_IMAGES[personName];
+
+  if (!url) {
+    wrap.innerHTML = personName === 'Tom'
+      ? `<div class="car-img-status">🚫<br>Never owned a car!</div>`
+      : `<div class="car-img-status">🤷<br>No data</div>`;
+    return;
+  }
+
+  wrap.innerHTML = `<div class="car-img-status" style="font-size:0.58rem;word-break:break-all;padding:10px;text-align:left;line-height:1.5;">
+    🔗 ${url}
+  </div>`;
+
+  const img = new Image();
+  img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+  img.alt = personName + ' first car';
+  img.onload = () => { wrap.innerHTML = ''; wrap.appendChild(img); };
+  img.onerror = () => {
+    wrap.innerHTML = `<div class="car-img-status" style="font-size:0.58rem;word-break:break-all;padding:10px;text-align:left;line-height:1.5;">
+      ❌ Failed:<br>${url}
+    </div>`;
+  };
+  img.src = url;
+}
+
+// ── GUESS BUTTONS ─────────────────────────────────────────────
+function buildGuessButtons() {
+  const c = document.getElementById('guessNames');
+  c.innerHTML = '';
+  shuffle(PEOPLE.map(p => p.name)).forEach(name => {
+    const btn = document.createElement('button');
+    btn.className = 'guess-btn';
+    btn.textContent = name;
+    btn.onclick = () => selectGuess(name, btn);
+    c.appendChild(btn);
+  });
+}
+
+function selectGuess(name, btnEl) {
+  selectedName = name;
+  document.querySelectorAll('.guess-btn').forEach(b => b.classList.remove('selected'));
+  btnEl.classList.add('selected');
+  document.getElementById('revealBtn').disabled = false;
+  document.getElementById('selectedHint').textContent = `Your pick: ${name}`;
+}
+
+// ── ANSWER ────────────────────────────────────────────────────
+function showAnswer() {
+  const person = PEOPLE[order[currentSlot]];
+  document.getElementById('answerName').textContent = person.name;
+  const el = document.getElementById('answerResult');
+  if (selectedName === person.name) {
+    el.textContent = '✅ Correct!'; el.className = 'answer-result correct';
+  } else {
+    el.textContent = selectedName ? `❌ You guessed ${selectedName}` : '';
+    el.className = 'answer-result wrong';
+  }
+  document.getElementById('answerOverlay').classList.add('show');
+}
+
+function nextPerson() {
+  document.getElementById('answerOverlay').classList.remove('show');
+  const next = currentSlot + 1;
+  if (next >= PEOPLE.length) {
+    document.getElementById('hdrFill').style.width = '100%';
+    document.getElementById('gameScreen').classList.remove('show');
+    document.getElementById('endscreen').classList.add('show');
+  } else { loadRound(next); }
+}
+
+// ── REVIEW ────────────────────────────────────────────────────
+function openReview(slot) {
+  reviewSlot = slot;
+  document.getElementById('endscreen').classList.remove('show');
+  document.getElementById('reviewScreen').classList.add('show');
+  renderReview(reviewSlot);
+}
+function closeReview() {
+  document.getElementById('reviewScreen').classList.remove('show');
+  document.getElementById('endscreen').classList.add('show');
+}
+function reviewNav(dir) {
+  reviewSlot = Math.max(0, Math.min(PEOPLE.length - 1, reviewSlot + dir));
+  renderReview(reviewSlot);
+}
+function renderReview(slot) {
+  const person = PEOPLE[order[slot]];
+  document.getElementById('reviewNameHdr').textContent = person.name;
+  document.getElementById('reviewNameBanner').textContent = person.name;
+  document.getElementById('reviewCounter').textContent = `${slot + 1} / ${PEOPLE.length}`;
+  document.getElementById('reviewPrev').disabled = slot === 0;
+  document.getElementById('reviewNext').disabled = slot === PEOPLE.length - 1;
+  buildClueCards(person, 'reviewGrid', 'review-card');
+}
+</script>
+</body>
+</html>
